@@ -1,24 +1,160 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>計算ツールの制作例（自作・架空データ）</title>
-<style>
-body{margin:0;background:#13262b;color:#fff;font:16px/1.6 "Yu Gothic UI",Meiryo,sans-serif}
-main{max-width:520px;margin:auto;padding:28px 20px}
-h1{font-size:24px;margin:0 0 6px}p{margin:0 0 20px;color:#c9d6d8;font-size:14px}
-a{display:block;background:#fff;color:#13262b;text-decoration:none;border-radius:8px;padding:14px 16px;margin:0 0 12px;font-weight:700}
-a span{display:block;font-weight:400;font-size:13px;color:#4a5b5e}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="外壁塗装の見積り、会議の人件費、梱包の資材費を試算できる計算ツールの制作例。">
+  <title>仕事の計算ツール見本</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #132c45;
+      --blue: #174fa7;
+      --paper: #edf3f8;
+      --line: #becddd;
+      --muted: #445a72;
+      --white: #fff;
+      font-family: "Yu Gothic UI", "Hiragino Sans", Meiryo, sans-serif;
+      line-height: 1.65;
+      color: var(--navy);
+      background: var(--paper);
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+
+    .container {
+      width: min(100% - 3rem, 70rem);
+      margin-inline: auto;
+    }
+
+    header {
+      padding-block: clamp(2rem, 7vw, 5rem);
+      background-color: var(--navy);
+      background-image:
+        linear-gradient(90deg, var(--navy) 15%, transparent),
+        repeating-linear-gradient(0deg, transparent 0 31px, #ffffff16 31px 32px),
+        repeating-linear-gradient(90deg, transparent 0 31px, #ffffff16 31px 32px);
+      border-bottom: 5px solid #79bdf4;
+      color: var(--white);
+    }
+
+    h1, h2, p { margin: 0; }
+
+    h1 {
+      font-size: clamp(2rem, 5.7vw, 4rem);
+      letter-spacing: .025em;
+      line-height: 1.18;
+    }
+
+    h1 span { display: block; }
+
+    .intro {
+      margin-top: 1rem;
+      color: #e3effc;
+    }
+
+    .provenance {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: .18rem .65rem;
+      border: 1px solid #92bddf;
+      color: #e3effc;
+      font-size: .875rem;
+      font-weight: 700;
+    }
+
+    main { padding-block: 1.5rem 3rem; }
+
+    .samples {
+      list-style: none;
+      display: grid;
+      gap: 1rem;
+      padding: 0;
+      margin: 0;
+    }
+
+    .samples li { min-width: 0; }
+
+    .sample {
+      display: flex;
+      height: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.125rem;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--blue);
+      border-radius: 4px;
+      background: var(--white);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .sample:hover { border-color: var(--blue); }
+    .sample:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+
+    .sample h2 {
+      font-size: 1.375rem;
+      line-height: 1.35;
+    }
+
+    .sample p {
+      margin-top: .4rem;
+      color: var(--muted);
+    }
+
+    .action {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: auto;
+      padding-top: .35rem;
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+
+    @media (min-width: 55rem) {
+      h1 span { display: inline; }
+      main { padding-top: 2rem; }
+      .samples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sample { padding: 1.5rem; }
+    }
+  </style>
 </head>
 <body>
-<main>
-<h1>業務で使える計算ツール 制作例</h1>
-<p>スマホ・PCのブラウザで動くHTMLファイル1枚の計算ツールです。数値を変えると結果がすぐ変わります。表示される数値はすべて架空の例です。</p>
-<a href="paint.html">外壁塗装の概算見積り<span>施工面積 × 施工単価 × 補正係数</span></a>
-<a href="meeting.html">会議コスト計算<span>参加人数 × 平均時給 × 会議時間</span></a>
-<a href="packing.html">梱包資材費の試算<span>（出荷件数 ＋ 予備数）× 1件あたりの資材費</span></a>
-</main>
+  <header>
+    <div class="container">
+      <h1><span>仕事の</span><span>計算ツール見本</span></h1>
+      <p class="intro">見本を開いて、数値を変えてお試しください。</p>
+      <p class="provenance">自作・架空データ</p>
+    </div>
+  </header>
+  <main class="container">
+    <ul class="samples" aria-label="計算ツールの見本">
+      <li>
+        <a class="sample" href="paint.html" aria-labelledby="paint-title paint-action" aria-describedby="paint-description">
+          <h2 id="paint-title">外壁塗装の概算見積り</h2>
+          <p id="paint-description">施工面積・単価・補正係数から、外壁塗装の概算費用を計算します。</p>
+          <span class="action" id="paint-action">見積りを試す</span>
+        </a>
+      </li>
+      <li>
+        <a class="sample" href="meeting.html" aria-labelledby="meeting-title meeting-action" aria-describedby="meeting-description">
+          <h2 id="meeting-title">会議コスト計算</h2>
+          <p id="meeting-description">参加人数・平均時給・会議時間から、会議の人件費を計算します。</p>
+          <span class="action" id="meeting-action">会議コストを試算する</span>
+        </a>
+      </li>
+      <li>
+        <a class="sample" href="packing.html" aria-labelledby="packing-title packing-action" aria-describedby="packing-description">
+          <h2 id="packing-title">梱包資材費の試算</h2>
+          <p id="packing-description">出荷件数・予備数・1件あたりの資材費から、梱包資材費の合計を計算します。</p>
+          <span class="action" id="packing-action">資材費を試算する</span>
+        </a>
+      </li>
+    </ul>
+  </main>
 </body>
 </html>
